@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POV, Jesus Christ · 버지니아 청년 연합 수련회</title>
+  <meta name="description" content="버지니아 청년 연합 수련회 — POV, Jesus Christ">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top">POV<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">주제</a>
+        <a href="#schedule">일정</a>
+        <a href="#rules">규칙</a>
+        <a href="#mission">POV 미션</a>
+        <a class="cta" id="applyLink" href="#" hidden>신청하기</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div class="viewfinder">
+        <span class="vf-b"></span>
+        <div class="rec">REC</div>
+        <p class="eyebrow" id="retreatName"></p>
+        <h1>POV, <em>Jesus</em><br>Christ</h1>
+        <p class="sub" id="themeSub"></p>
+        <div class="dates" id="dateChips"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="block" id="about">
+      <h2>Theme</h2>
+      <h3>예수님의 눈으로<br>나와 세상을 바라보기</h3>
+      <div class="prose" id="intro"></div>
+    </section>
+
+    <section class="block" id="schedule">
+      <h2>Schedule</h2>
+      <h3>수련회 일정</h3>
+      <div class="tabs" role="tablist" id="dayTabs"></div>
+      <ul class="timeline" id="timeline"></ul>
+    </section>
+
+    <section class="block" id="rules">
+      <h2>Rules</h2>
+      <h3>함께 지킬 약속</h3>
+      <ol class="rules" id="ruleList"></ol>
+    </section>
+
+    <section class="block" id="mission">
+      <h2>Mission</h2>
+      <div class="mission">
+        <h3>POV 사진 미션</h3>
+        <p>정해진 시간마다 "시선 주제"가 공개됩니다. 조별로 그 시선으로 수련회 안의 장면을 찍어 올리고, 가장 그 시선에 충실한 사진에 투표해 주세요. 결과는 2일차 야식 시간에 발표합니다.</p>
+        <ul>
+          <li>필터·보정·셀카 금지, 꾸미지 않은 장면만</li>
+          <li>주제마다 조당 사진 1장 (마감 전까지 교체 가능)</li>
+          <li>1인 1표, 우리 조 사진에는 투표 불가</li>
+          <li>사진 속 사람이 원하지 않으면 올리지 않기</li>
+        </ul>
+        <div><a class="btn btn-light" href="pov.html">POV 미션 참여하기 →</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" id="footerText"></div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script>
+    (function () {
+      const C = window.RETREAT;
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const fmtDate = (d) => { const [, m, day] = d.split("-"); return `${+m}월 ${+day}일`; };
+
+      $("retreatName").textContent = C.name;
+      $("themeSub").textContent = C.themeSub;
+      $("footerText").textContent = `${C.name} · ${C.theme}`;
+      if (C.applyUrl) { const a = $("applyLink"); a.href = C.applyUrl; a.target = "_blank"; a.hidden = false; }
+
+      const first = C.schedule[0], last = C.schedule[C.schedule.length - 1];
+      $("dateChips").innerHTML =
+        `<span class="chip">${fmtDate(first.date)}(${first.weekday}) – ${fmtDate(last.date)}(${last.weekday})</span>`;
+
+      $("intro").innerHTML = C.intro.map((p) => `<p>${esc(p)}</p>`).join("");
+      $("ruleList").innerHTML = C.rules.map((r) => `<li>${esc(r)}</li>`).join("");
+
+      const tabs = $("dayTabs"), tl = $("timeline");
+      function showDay(i) {
+        [...tabs.children].forEach((b, j) => b.setAttribute("aria-selected", i === j));
+        tl.innerHTML = C.schedule[i].items.map((it) => `
+          <li class="k-${it.kind || "info"}">
+            <span class="t">${esc(it.time)}${it.end ? `<small> – ${esc(it.end)}</small>` : ""}</span>
+            <span class="what"><span class="dot"></span>${esc(it.title)}${it.note ? `<span class="note">${esc(it.note)}</span>` : ""}</span>
+          </li>`).join("");
+      }
+      tabs.innerHTML = C.schedule.map((d) =>
+        `<button class="tab" role="tab">${esc(d.label)}<small>${fmtDate(d.date)} (${esc(d.weekday)})</small></button>`).join("");
+      [...tabs.children].forEach((b, i) => b.addEventListener("click", () => showDay(i)));
+
+      // 수련회 기간 중이면 오늘 탭을 먼저 보여줌
+      const today = new Intl.DateTimeFormat("en-CA", { timeZone: C.timezone }).format(new Date());
+      const idx = C.schedule.findIndex((d) => d.date === today);
+      showDay(idx >= 0 ? idx : 0);
+    })();
+  </script>
+</body>
+</html>

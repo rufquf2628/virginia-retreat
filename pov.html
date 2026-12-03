@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POV 사진 미션 · 버지니아 청년 연합 수련회</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html">POV<span>.</span></a>
+      <div class="nav-links">
+        <a href="index.html#schedule">일정</a>
+        <a href="index.html#rules">규칙</a>
+        <a class="cta" href="pov.html">POV 미션</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="demo-banner" id="demoBanner" hidden>
+    <div class="wrap">
+      데모 모드예요. 코드 <code>DEMO01</code> ~ <code>DEMO10</code>으로 1조 ~ 10조에 들어갈 수 있어요.
+      <a href="#" id="resetDemo">데모 초기화</a>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="pov-head">
+      <h1>POV 사진 미션</h1>
+      <p>예수님의 시선으로 수련회를 담아주세요.</p>
+    </div>
+
+    <!-- 로그인 -->
+    <div class="card login" id="loginView" hidden>
+      <h2>조 코드 입력</h2>
+      <p>이름표에 적힌 코드를 입력해 주세요. 한 번 입력하면 이 기기에 저장돼요.</p>
+      <form id="loginForm" autocomplete="off">
+        <input class="input" id="codeInput" maxlength="12" placeholder="CODE" inputmode="latin" autocapitalize="characters" spellcheck="false">
+        <button class="btn btn-dark btn-block" type="submit" id="loginBtn">들어가기</button>
+        <p class="err" id="loginErr"></p>
+      </form>
+    </div>
+
+    <!-- 메인 -->
+    <div id="appView" hidden>
+      <div class="card whoami">
+        <div>
+          <div class="team" id="teamName"></div>
+          <div class="code" id="myCode"></div>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="logoutBtn">코드 바꾸기</button>
+      </div>
+      <div class="rules-mini">
+        <b>규칙</b> 필터·보정·셀카 금지 · 주제마다 조당 1장 (마감 전 교체 가능) · 1인 1표, 우리 조 사진에는 투표 불가 · 찍히는 사람이 원하지 않으면 올리지 않기
+      </div>
+      <div class="topics" id="topics"></div>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lbImg" alt="">
+    <div class="row">
+      <button class="btn btn-primary" id="lbVote" hidden>이 사진에 투표</button>
+      <button class="btn btn-light" id="lbClose">닫기</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <input type="file" accept="image/*" id="fileInput" hidden>
+
+  <script src="js/config.js"></script>
+  <script>
+    // Supabase를 연결한 경우에만 라이브러리를 불러옴
+    if (window.RETREAT.supabaseUrl && window.RETREAT.supabaseAnonKey) {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>');
+    }
+  </script>
+  <script src="js/api.js"></script>
+  <script src="js/pov.js"></script>
+</body>
+</html>
